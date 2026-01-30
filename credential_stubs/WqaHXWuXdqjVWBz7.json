@@ -1,0 +1,17 @@
+{
+  "id": "WqaHXWuXdqjVWBz7",
+  "name": "Postgres account",
+  "type": "postgres",
+  "data": {
+    "host": "",
+    "user": "",
+    "password": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

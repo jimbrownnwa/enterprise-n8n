@@ -1,0 +1,16 @@
+{
+  "id": "1FTU4WPUYe5B9Ioa",
+  "name": "NWABoost: Google Drive account",
+  "type": "googleDriveOAuth2Api",
+  "data": {
+    "clientId": "",
+    "clientSecret": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

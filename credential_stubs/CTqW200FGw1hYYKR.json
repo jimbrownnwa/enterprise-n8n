@@ -1,0 +1,15 @@
+{
+  "id": "CTqW200FGw1hYYKR",
+  "name": "Discord Webhook account",
+  "type": "discordWebhookApi",
+  "data": {
+    "webhookUri": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

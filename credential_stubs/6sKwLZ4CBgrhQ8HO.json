@@ -1,0 +1,15 @@
+{
+  "id": "6sKwLZ4CBgrhQ8HO",
+  "name": "Hostinger n8n",
+  "type": "openAiApi",
+  "data": {
+    "apiKey": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dKYY913wtVo7YrNY",
+  "name": "OpenWeatherMap account",
+  "type": "openWeatherMapApi",
+  "data": {
+    "accessToken": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

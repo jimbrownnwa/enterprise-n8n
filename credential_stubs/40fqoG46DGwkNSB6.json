@@ -1,0 +1,16 @@
+{
+  "id": "40fqoG46DGwkNSB6",
+  "name": "Google Docs account",
+  "type": "googleDocsOAuth2Api",
+  "data": {
+    "clientId": "",
+    "clientSecret": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

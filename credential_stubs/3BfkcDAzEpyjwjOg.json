@@ -1,0 +1,16 @@
+{
+  "id": "3BfkcDAzEpyjwjOg",
+  "name": "Google Sheets: NWABoost",
+  "type": "googleSheetsTriggerOAuth2Api",
+  "data": {
+    "clientId": "",
+    "clientSecret": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

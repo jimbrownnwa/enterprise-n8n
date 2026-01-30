@@ -1,0 +1,15 @@
+{
+  "id": "yQhrYqwilo3zE6O6",
+  "name": "jimbrown131: Apify",
+  "type": "apifyApi",
+  "data": {
+    "apiKey": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

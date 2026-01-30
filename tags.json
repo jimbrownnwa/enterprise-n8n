@@ -1,0 +1,226 @@
+{
+  "tags": [
+    {
+      "id": "8trbYAXZqY5I4uHV",
+      "name": "AiGS Demo"
+    },
+    {
+      "id": "9UD9jscTxK5UqGCn",
+      "name": "AI"
+    },
+    {
+      "id": "xGywimDgQqpLwh8b",
+      "name": "Customer Service"
+    },
+    {
+      "id": "qYEpcppqDWzmBx4r",
+      "name": "LLM Used"
+    },
+    {
+      "id": "u891HoU79W6IIPHH",
+      "name": "Error Handling"
+    },
+    {
+      "id": "4nuqIoyKixi53IzA",
+      "name": "NWA Boost"
+    },
+    {
+      "id": "rwHDjFnPfVmJXNx7",
+      "name": "Lead Generation"
+    },
+    {
+      "id": "fsf5LA8D3PMC2heZ",
+      "name": "No LLM Used"
+    },
+    {
+      "id": "Y2qzpO7fFDXfes7a",
+      "name": "SEO"
+    },
+    {
+      "id": "cWvn38zmhXZXXPxj",
+      "name": "Client Work"
+    },
+    {
+      "id": "Nv0q5Xe9NlSzAxaP",
+      "name": "Active"
+    },
+    {
+      "id": "CFeOyx50eOh0Yvx1",
+      "name": "SD Food"
+    },
+    {
+      "id": "xWocBvW7RDudkZIr",
+      "name": "Module"
+    },
+    {
+      "id": "A94OX8SYnVBWuqpk",
+      "name": "Trigger"
+    },
+    {
+      "id": "KflxKe9twr8ITJBr",
+      "name": "Data Source"
+    },
+    {
+      "id": "QHOc3tThVGSKBhRs",
+      "name": "Combination"
+    },
+    {
+      "id": "oNEkH1dfHcBVXuMu",
+      "name": "Webhook"
+    },
+    {
+      "id": "DSgVKHVoVZ9zqTI1",
+      "name": "SEC"
+    }
+  ],
+  "mappings": [
+    {
+      "workflowId": "jHCAYKgkMImQ6gHp",
+      "tagId": "4nuqIoyKixi53IzA"
+    },
+    {
+      "workflowId": "jHCAYKgkMImQ6gHp",
+      "tagId": "rwHDjFnPfVmJXNx7"
+    },
+    {
+      "workflowId": "jHCAYKgkMImQ6gHp",
+      "tagId": "fsf5LA8D3PMC2heZ"
+    },
+    {
+      "workflowId": "3VxE6GWfRNGEe5Iw",
+      "tagId": "qYEpcppqDWzmBx4r"
+    },
+    {
+      "workflowId": "hPNAxDZJU5QxfDtl",
+      "tagId": "u891HoU79W6IIPHH"
+    },
+    {
+      "workflowId": "koLXFnnoL3dtqMp7",
+      "tagId": "CFeOyx50eOh0Yvx1"
+    },
+    {
+      "workflowId": "koLXFnnoL3dtqMp7",
+      "tagId": "qYEpcppqDWzmBx4r"
+    },
+    {
+      "workflowId": "AEt9PloMUBHGovD9",
+      "tagId": "CFeOyx50eOh0Yvx1"
+    },
+    {
+      "workflowId": "3pN078W66LqdDs5u",
+      "tagId": "CFeOyx50eOh0Yvx1"
+    },
+    {
+      "workflowId": "c8wTsecxlownNWYE",
+      "tagId": "Nv0q5Xe9NlSzAxaP"
+    },
+    {
+      "workflowId": "c8wTsecxlownNWYE",
+      "tagId": "cWvn38zmhXZXXPxj"
+    },
+    {
+      "workflowId": "tbB7TuDHA4y5vNSo",
+      "tagId": "Y2qzpO7fFDXfes7a"
+    },
+    {
+      "workflowId": "tbB7TuDHA4y5vNSo",
+      "tagId": "qYEpcppqDWzmBx4r"
+    },
+    {
+      "workflowId": "sqesScg1Lp3sfsJh",
+      "tagId": "4nuqIoyKixi53IzA"
+    },
+    {
+      "workflowId": "sqesScg1Lp3sfsJh",
+      "tagId": "Nv0q5Xe9NlSzAxaP"
+    },
+    {
+      "workflowId": "sqesScg1Lp3sfsJh",
+      "tagId": "qYEpcppqDWzmBx4r"
+    },
+    {
+      "workflowId": "t9NyqrjBZTMNtOOO",
+      "tagId": "4nuqIoyKixi53IzA"
+    },
+    {
+      "workflowId": "t9NyqrjBZTMNtOOO",
+      "tagId": "fsf5LA8D3PMC2heZ"
+    },
+    {
+      "workflowId": "l41gb5i54xBBbCDf",
+      "tagId": "cWvn38zmhXZXXPxj"
+    },
+    {
+      "workflowId": "l41gb5i54xBBbCDf",
+      "tagId": "qYEpcppqDWzmBx4r"
+    },
+    {
+      "workflowId": "vnvpQeVLL8uSzDHW",
+      "tagId": "qYEpcppqDWzmBx4r"
+    },
+    {
+      "workflowId": "fWOOVi6sT7zv6FbJ",
+      "tagId": "4nuqIoyKixi53IzA"
+    },
+    {
+      "workflowId": "fWOOVi6sT7zv6FbJ",
+      "tagId": "Nv0q5Xe9NlSzAxaP"
+    },
+    {
+      "workflowId": "fWOOVi6sT7zv6FbJ",
+      "tagId": "qYEpcppqDWzmBx4r"
+    },
+    {
+      "workflowId": "d1bCnzNC8O1fDrl3",
+      "tagId": "8trbYAXZqY5I4uHV"
+    },
+    {
+      "workflowId": "d1bCnzNC8O1fDrl3",
+      "tagId": "9UD9jscTxK5UqGCn"
+    },
+    {
+      "workflowId": "d1bCnzNC8O1fDrl3",
+      "tagId": "xGywimDgQqpLwh8b"
+    },
+    {
+      "workflowId": "OVQjPGUf2HCv0_aHstb4p",
+      "tagId": "9UD9jscTxK5UqGCn"
+    },
+    {
+      "workflowId": "OVQjPGUf2HCv0_aHstb4p",
+      "tagId": "A94OX8SYnVBWuqpk"
+    },
+    {
+      "workflowId": "OVQjPGUf2HCv0_aHstb4p",
+      "tagId": "KflxKe9twr8ITJBr"
+    },
+    {
+      "workflowId": "OVQjPGUf2HCv0_aHstb4p",
+      "tagId": "QHOc3tThVGSKBhRs"
+    },
+    {
+      "workflowId": "OVQjPGUf2HCv0_aHstb4p",
+      "tagId": "xWocBvW7RDudkZIr"
+    },
+    {
+      "workflowId": "eQYU5XCbKHUHiC8cLgDwy",
+      "tagId": "9UD9jscTxK5UqGCn"
+    },
+    {
+      "workflowId": "eQYU5XCbKHUHiC8cLgDwy",
+      "tagId": "QHOc3tThVGSKBhRs"
+    },
+    {
+      "workflowId": "eQYU5XCbKHUHiC8cLgDwy",
+      "tagId": "oNEkH1dfHcBVXuMu"
+    },
+    {
+      "workflowId": "xaGnLLIIyvHpZo_iCDJKS",
+      "tagId": "DSgVKHVoVZ9zqTI1"
+    },
+    {
+      "workflowId": "xaGnLLIIyvHpZo_iCDJKS",
+      "tagId": "QHOc3tThVGSKBhRs"
+    }
+  ]
+}

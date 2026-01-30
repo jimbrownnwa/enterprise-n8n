@@ -1,0 +1,16 @@
+{
+  "id": "A4aXub6tVXcLgaCQ",
+  "name": "Slack account 2",
+  "type": "slackApi",
+  "data": {
+    "accessToken": "",
+    "signatureSecret": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}

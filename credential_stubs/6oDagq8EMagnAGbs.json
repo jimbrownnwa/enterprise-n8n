@@ -1,0 +1,16 @@
+{
+  "id": "6oDagq8EMagnAGbs",
+  "name": "GitHub account",
+  "type": "githubApi",
+  "data": {
+    "user": "",
+    "accessToken": ""
+  },
+  "ownedBy": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "isGlobal": false
+}
