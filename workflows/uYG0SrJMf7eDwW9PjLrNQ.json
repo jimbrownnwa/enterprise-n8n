@@ -1,0 +1,253 @@
+{
+  "id": "uYG0SrJMf7eDwW9PjLrNQ",
+  "name": "Loop Demos & Use Cases",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -32
+      ],
+      "id": "a08ef695-ba94-4843-97df-0c7409aa26f4",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7876c69f-5539-4718-bf2c-519a00f9ab8a",
+              "name": "BB HOF Players",
+              "value": "[   \"Babe Ruth\",   \"Hank Aaron\",   \"Willie Mays\",   \"Ty Cobb\",   \"Ted Williams\",   \"Lou Gehrig\",   \"Stan Musial\",   \"Mickey Mantle\",   \"Jackie Robinson\",   \"Joe DiMaggio\",   \"Rogers Hornsby\",   \"Honus Wagner\",   \"Tris Speaker\",   \"Frank Robinson\",   \"Cal Ripken Jr.\",   \"Mike Schmidt\",   \"Albert Pujols\",   \"Ken Griffey Jr.\",   \"Rickey Henderson\",   \"Nolan Ryan\",   \"Greg Maddux\",   \"Tom Seaver\",   \"Sandy Koufax\",   \"Pedro Martinez\",   \"Randy Johnson\",   \"Mariano Rivera\",   \"Derek Jeter\",   \"Chipper Jones\",   \"Brooks Robinson\",   \"Eddie Murray\",   \"Carl Yastrzemski\",   \"George Brett\",   \"Reggie Jackson\",   \"Jim Thome\",   \"Tony Gwynn\",   \"Wade Boggs\",   \"Ozzie Smith\",   \"Roberto Clemente\",   \"Bob Gibson\",   \"Fergie Jenkins\",   \"Johnny Bench\",   \"Yogi Berra\",   \"Joe Morgan\",   \"Rod Carew\",   \"Paul Molitor\",   \"Robin Yount\",   \"Ivan Rodriguez\",   \"Mike Piazza\",   \"Trevor Hoffman\",   \"Billy Wagner\",   \"Edgar Martinez\",   \"Larry Walker\",   \"David Ortiz\",   \"Scott Rolen\",   \"Tim Raines\",   \"Harold Baines\",   \"Fred McGriff\",   \"Vladimir Guerrero\",   \"Ichiro Suzuki\",   \"Adrian Beltre\",   \"Roy Halladay\",   \"Jim Palmer\",   \"Don Drysdale\",   \"Willie McCovey\",   \"Harmon Killebrew\",   \"Duke Snider\",   \"Ernie Banks\",   \"Pee Wee Reese\",   \"Joe Torre\",   \"Phil Niekro\",   \"Gaylord Perry\",   \"Whitey Ford\",   \"Al Kaline\",   \"Paul Waner\",   \"Pie Traynor\",   \"Hack Wilson\",   \"Lefty Grove\",   \"Cy Young\",   \"Walter Johnson\",   \"Christy Mathewson\",   \"Nap Lajoie\",   \"Kirby Puckett\",   \"Ryne Sandberg\",   \"Tony Perez\",   \"Jim Rice\",   \"Joe Cronin\",   \"Bill Dickey\",   \"Mel Ott\",   \"Eddie Collins\",   \"Frank Thomas\",   \"Craig Biggio\",   \"Jeff Bagwell\",   \"Bert Blyleven\",   \"Tom Glavine\",   \"John Smoltz\",   \"Mike Mussina\",   \"Dennis Eckersley\",   \"Bruce Sutter\",   \"Rollie Fingers\",   \"Joe Mauer\" ]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -304,
+        -32
+      ],
+      "id": "c06dfb42-358f-4d64-b23e-103f9983b948",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        96,
+        -32
+      ],
+      "id": "cedf5097-9cd3-434c-aab0-288264b1db7c",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Tij08ZKdaHsgpTo9vmlCqJtXGE_eH4uZlfici-DqyfM",
+          "mode": "list",
+          "cachedResultName": "BB HOF",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Tij08ZKdaHsgpTo9vmlCqJtXGE_eH4uZlfici-DqyfM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Tij08ZKdaHsgpTo9vmlCqJtXGE_eH4uZlfici-DqyfM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json['BB HOF Players'] }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        64
+      ],
+      "id": "39bf13e9-59c0-4ca9-ba49-795a2469aa75",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eOPhFUrfwo2AgnTD",
+          "name": "NWA Boost:Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        512,
+        64
+      ],
+      "id": "9c1571ea-19eb-4557-ae16-9ca554b5eacb",
+      "name": "Wait",
+      "webhookId": "ac06d256-e0f9-46db-bebe-48d024c8eb5d"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "BB HOF Players",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        -32
+      ],
+      "id": "b22a3d2e-09b1-4aac-95aa-74de075322eb",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "Name"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        304,
+        -128
+      ],
+      "id": "837d16f1-d852-46e3-91a7-cacabcfc806d",
+      "name": "Aggregate"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "triggerCount": 0,
+  "versionId": "7e24e7d4-79d1-42e2-8289-59f868ece652",
+  "owner": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "parentFolderId": null,
+  "isArchived": false
+}

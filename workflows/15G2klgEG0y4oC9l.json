@@ -1,0 +1,444 @@
+{
+  "id": "15G2klgEG0y4oC9l",
+  "name": "Daily / Weekly Reflections: Marcus Aurelius",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily at 6pm CST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "email",
+              "name": "email",
+              "type": "string",
+              "value": "jim@nwaboost.com"
+            },
+            {
+              "id": "date",
+              "name": "date",
+              "type": "string",
+              "value": "={{ $now.toFormat('EEEE, MMMM d, yyyy') }}"
+            },
+            {
+              "id": "form_url",
+              "name": "form_url",
+              "type": "string",
+              "value": "https://n8n.srv1234150.hstgr.cloud/form/e82ef877-cc38-42ee-931a-1eb417fe89c8"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-data",
+      "name": "Prepare Email Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        384,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "=jimbrown131@gmail.com",
+        "subject": "=🌟 Daily Reflection - {{ $json.date }}",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f7fafc; margin: 0; padding: 40px 20px; }\n    .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }\n    h1 { color: #2d3748; margin-bottom: 10px; font-size: 28px; }\n    .subtitle { color: #718096; margin-bottom: 30px; font-size: 16px; }\n    .question { background: #f7fafc; padding: 15px 20px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #667eea; }\n    .question-text { color: #4a5568; font-weight: 600; font-size: 15px; }\n    .cta-button { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: black; text-decoration: none; padding: 16px 40px; border-radius: 10px; font-weight: 600; font-size: 16px; margin: 30px 0 20px 0; }\n    .footer { color: #a0aec0; font-size: 14px; margin-top: 30px; text-align: center; }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <h1>✨ Time for Your Daily Reflection</h1>\n    <p class=\"subtitle\">{{ $json.date }}</p>\n    \n    <p style=\"color: #4a5568; margin-bottom: 25px;\">Take a few minutes to reflect on your day and answer these questions:</p>\n\n<p><b>At work:</b> Did I treat colleagues fairly? Did I take credit I didn't deserve? Did I shirk responsibilities?</p>\n\n<p><b>At home:</b> Was I patient and kind? Did I listen? Did I prioritize relationships over being \"right\"?</p>\n\n<p><b>In decisions:</b> Did I consider who would be affected? Did I act ethically even when no one was watching?</p>\n\n<p><b>In conflicts:</b> Did I seek understanding or just victory? Was I fair even to those who wronged me?</p>\n    \n    <div style=\"text-align: center;\">\n      <a href=\"{{ $json.form_url }}\" class=\"cta-button\">Reflect Now →</a>\n    </div>\n    \n    <div class=\"footer\">\n      <p>Living purposefully, one day at a time.</p>\n    </div>\n  </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "id": "gmail-send",
+      "name": "Send Reminder Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        48
+      ],
+      "webhookId": "4d493448-b647-4237-8f18-8bc3f0960384",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dmIKVw4RuLHhcC3Y",
+          "name": "Nwa Boost:Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Daily Reflection",
+        "formDescription": "A Marcus Aurelius Style Daily Journaling App",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "How Am I Better?",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "How Can I Improve?",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Were My Actions Just?",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "What Habits Did I Curb Today?",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Journal Entry",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": true,
+          "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 20px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #fbfcfe;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #ffffff;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #7e8186;\n\t--color-header: #525356;\n\t--color-label: #555555;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #71747A;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #ff6d5a;\n\t--color-submit-btn-text: #ffffff;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #7e8186;\n\t--color-html-text: #555;\n\t--color-html-link: #ff6d5a;\n\t--color-header-subtext: #7e8186;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 0.5;\n}"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        160,
+        272
+      ],
+      "id": "d85b6aba-997b-43d9-b296-99179d2b64be",
+      "name": "Journal Form",
+      "webhookId": "e82ef877-cc38-42ee-931a-1eb417fe89c8"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "a74782a4-8000-4e38-aabc-cfd5746b4b19",
+          "mode": "list",
+          "cachedResultName": "Daily Reflections",
+          "cachedResultUrl": "https://www.notion.so/a74782a480004e38aabccfd5746b4b19"
+        },
+        "title": "What Would MA Do?",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Date|date",
+              "date": "={{ $now }}"
+            },
+            {
+              "key": "How am I better?|rich_text",
+              "textContent": "={{ $json['How Am I Better?'] }}"
+            },
+            {
+              "key": "How can I improve?|rich_text",
+              "textContent": "={{ $json['How Can I Improve?'] }}"
+            },
+            {
+              "key": "Were my actions just?|rich_text",
+              "textContent": "={{ $json['Were My Actions Just?'] }}"
+            },
+            {
+              "key": "What bad habit did I curb today?|rich_text",
+              "textContent": "={{ $json['What Habits Did I Curb Today?'] }}"
+            },
+            {
+              "key": "Journal Entry|rich_text",
+              "textContent": "={{ $json['Journal Entry'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        272
+      ],
+      "id": "39bc7384-a37c-40b0-b0f1-1e495eb24172",
+      "name": "Add to Daily Reflections",
+      "credentials": {
+        "notionApi": {
+          "id": "5LkOzKtKstPmEscW",
+          "name": "Daily Reflections"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Daily Reflections\n\n- This automation sends a daily email reminder to do my Stoic Daily Reflections a described by Marcus Aurelius.\n\n- Email opens a form with the daily reflection questions, and once subitted ads a record to a Notion Database\n\n- Weekly analyis and review email sent ",
+        "height": 320,
+        "width": 304,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -272,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "61d174cd-680f-49c2-b476-33fb12cbbddd",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "weekly-schedule",
+      "name": "Weekly Summary - Sunday 9am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "a74782a4-8000-4e38-aabc-cfd5746b4b19",
+          "mode": "list",
+          "cachedResultName": "Daily Reflections",
+          "cachedResultUrl": "https://www.notion.so/a74782a480004e38aabccfd5746b4b19"
+        },
+        "returnAll": true,
+        "options": {
+          "sort": {
+            "sortValue": [
+              {
+                "key": "Date|date",
+                "direction": "ascending"
+              }
+            ]
+          }
+        }
+      },
+      "id": "get-reflections",
+      "name": "Get Past Week Reflections",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        496
+      ],
+      "credentials": {
+        "notionApi": {
+          "id": "5LkOzKtKstPmEscW",
+          "name": "Daily Reflections"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const reflections = $input.all();                                                                                              \n  if (!reflections || reflections.length === 0) {                                                                             \n    return {\n      json: {\n        reflectionsText: 'No reflections found for the past week.',\n        entryCount: 0\n      }\n    };\n  }\n\n  let formattedText = 'Here are my daily reflections from the past week:\\n\\n';\n\n  reflections.forEach((item) => {\n    const data = item.json;\n\n    // Get the date and format it nicely\n    const dateObj = data.property_date;\n    const date = dateObj?.start\n      ? new Date(dateObj.start).toLocaleDateString('en-US', {\n          weekday: 'long',\n          month: 'long',\n          day: 'numeric',\n          year: 'numeric'\n        })\n      : 'Unknown date';\n\n    // Get all the reflection fields\n    const better = data.property_how_am_i_better || 'No answer';\n    const improve = data.property_how_can_i_improve || 'No answer';\n    const just = data.property_were_my_actions_just || 'No answer';\n    const habit = data.property_what_bad_habit_did_i_curb_today || 'No answer';\n    const journal = data.property_journal_entry || '';\n\n    // Format the entry\n    formattedText += `=== ${date} ===\\n`;\n    formattedText += `How am I better?: ${better}\\n`;\n    formattedText += `How can I improve?: ${improve}\\n`;\n    formattedText += `Were my actions just?: ${just}\\n`;\n    formattedText += `What bad habit did I curb today?: ${habit}\\n`;\n\n    if (journal && journal.trim()) {\n      formattedText += `Journal: ${journal}\\n`;\n    }\n\n    formattedText += '\\n';\n  });\n\n  return {\n    json: {\n      reflectionsText: formattedText,\n      entryCount: reflections.length\n    }\n  };"
+      },
+      "id": "format-for-ai",
+      "name": "Format for Claude",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "jimbrown131@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "send-summary",
+      "name": "Send Summary Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1408,
+        496
+      ],
+      "webhookId": "866f5475-a99e-493a-9ad8-d8452a64a48f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dmIKVw4RuLHhcC3Y",
+          "name": "Nwa Boost:Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "claude-haiku-4-5-20251001"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are analyzing a week of daily Stoic reflections inspired by Marcus Aurelius. Provide a thoughtful, medium-depth summary of {{ $json.reflectionsText }}\n\nYour tone should be encouraging and wise. The modern voice of Marcus Aurelius.\n\n\\n\\n**Analysis Framework:**\\n\\n1. **Patterns & Themes** - Identify recurring topics in growth, challenges, ethics, and habits\\n2. **Progress Indicators** - Note evolution throughout the week, strongest/weakest days, momentum\\n3. **Insights** - Find connections between entries, suggest focus areas for next week, highlight wins\n\n\\n\\n**Format your response as:**\\n\\n## Weekly Reflection Summary\\n### [Date Range]\\n\\n**This Week\\'s Themes**\\n[2-3 key patterns you noticed]\\n\\n**Growth & Progress**\\n[What improved, what momentum is building]\\n\\n**Areas for Focus**\\n[1-2 specific suggestions for next week]\\n\\n**Notable Moments**\\n[1-2 specific quotes or insights that stood out]\\n\\n**Stoic Reflection**\\n[Brief philosophical perspective on the week]\\n\\nKeep it encouraging but honest. Use specific examples from the entries.\\n\\n---\\n\\n' + $json.reflectionsText }] } }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        832,
+        496
+      ],
+      "id": "46a66bd2-fae3-413f-9ded-54968704d73f",
+      "name": "Analyze weekly entries",
+      "credentials": {
+        "anthropicApi": {
+          "id": "QIUyAAWFmOxaIZc6",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const markdown = $json.content[0].text;\n  const subject = `📊 Weekly Reflection Summary - ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric',  \n  year: 'numeric' })}`;\n\n  // Convert markdown to HTML\n  const html = `<!DOCTYPE html>\n  <html>\n  <head>\n    <style>\n      body {\n        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n        background: #f7fafc;\n        margin: 0;\n        padding: 20px;\n      }\n      .container {\n        max-width: 700px;\n        margin: 0 auto;\n        background: white;\n        border-radius: 12px;\n        padding: 40px;\n        box-shadow: 0 4px 6px rgba(0,0,0,0.1);\n      }\n      h1 {\n        color: #2d3748;\n        font-size: 32px;\n        margin-bottom: 5px;\n        border-bottom: 3px solid #667eea;\n        padding-bottom: 10px;\n      }\n      h3 {\n        color: #4a5568;\n        font-size: 18px;\n        margin-top: 0;\n        margin-bottom: 30px;\n        font-weight: normal;\n      }\n      h4 {\n        color: #667eea;\n        font-size: 20px;\n        margin-top: 30px;\n        margin-bottom: 15px;\n      }\n      p {\n        color: #4a5568;\n        line-height: 1.8;\n        margin-bottom: 15px;\n      }\n      ol {\n        color: #4a5568;\n        line-height: 1.8;\n        margin-left: 20px;\n      }\n      li {\n        margin-bottom: 10px;\n      }\n      strong {\n        color: #2d3748;\n      }\n      blockquote {\n        background: #f7fafc;\n        border-left: 4px solid #667eea;\n        padding: 15px 20px;\n        margin: 20px 0;\n        font-style: italic;\n        color: #4a5568;\n      }\n      .footer {\n        margin-top: 40px;\n        padding-top: 20px;\n        border-top: 1px solid #e2e8f0;\n        text-align: center;\n        color: #a0aec0;\n        font-size: 14px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"container\">\n  ${markdown\n    .replace(/^# (.+)$/gm, '<h1>$1</h1>')\n    .replace(/^### (.+)$/gm, '<h3>$1</h3>')\n    .replace(/^\\*\\*(.+?)\\*\\*$/gm, '<h4>$1</h4>')\n    .replace(/\\*\\*(.+?)\\*\\*/g, '<strong>$1</strong>')\n    .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>')\n    .replace(/^\\d+\\. \\*\\*(.+?)\\*\\* - (.+)$/gm, '<li><strong>$1</strong> - $2</li>')\n    .replace(/^\\d+\\. (.+)$/gm, '<li>$1</li>')\n    .replace(/\\n\\n/g, '</p><p>')\n    .split('\\n')\n    .map(line => {\n      if (line.match(/^<h[1-6]>/) || line.match(/^<\\/h[1-6]>/) ||\n          line.match(/^<blockquote>/) || line.match(/^<\\/blockquote>/) ||\n          line.match(/^<li>/) || line === '') {\n        return line;\n      }\n      return `<p>${line}</p>`;\n    })\n    .join('\\n')\n    .replace(/<p><\\/p>/g, '')\n    .replace(/(<li>[\\s\\S]*?<\\/li>)/g, function(match) {\n      return '<ol>' + match + '</ol>';\n    })\n    .replace(/<\\/ol>\\s*<ol>/g, '')}\n      <div class=\"footer\">\n        <p>Living purposefully, one week at a time.</p>\n      </div>\n    </div>\n  </body>\n  </html>`;\n\n  return {\n    json: {\n      subject: subject,\n      html: html\n    }\n  };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        496
+      ],
+      "id": "c06d492f-b2a8-4693-aa4e-adefc600320b",
+      "name": "HTML Formatting"
+    }
+  ],
+  "connections": {
+    "Daily at 6pm CST": {
+      "main": [
+        [
+          {
+            "node": "Prepare Email Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Email Data": {
+      "main": [
+        [
+          {
+            "node": "Send Reminder Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Journal Form": {
+      "main": [
+        [
+          {
+            "node": "Add to Daily Reflections",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Summary - Sunday 9am": {
+      "main": [
+        [
+          {
+            "node": "Get Past Week Reflections",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Past Week Reflections": {
+      "main": [
+        [
+          {
+            "node": "Format for Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format for Claude": {
+      "main": [
+        [
+          {
+            "node": "Analyze weekly entries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze weekly entries": {
+      "main": [
+        [
+          {
+            "node": "HTML Formatting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML Formatting": {
+      "main": [
+        [
+          {
+            "node": "Send Summary Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "America/Chicago"
+  },
+  "triggerCount": 3,
+  "versionId": "ffffbd1a-111b-4edc-8f78-6cc4eb60f7c0",
+  "owner": {
+    "type": "personal",
+    "projectId": "sSYd8awhzL2oziun",
+    "projectName": "James Brown <jim@nwaboost.com>",
+    "personalEmail": "jim@nwaboost.com"
+  },
+  "parentFolderId": "6HEGpfwlSOCCfcHq",
+  "isArchived": false
+}
